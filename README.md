@@ -16,5 +16,6 @@ Professional-level hands-on labs completed in the AIOps Additional Assessment La
 | AIOps | [ML Model Development and Deployment II: MLflow tracking and registry, FastAPI, kind rollouts, drift detection, gated promotion](aiops/ml-model-development-deployment-ii) | Done |
 | AIOps | [Natural Language Processing II: BERT-Mini classifier, MiniLM semantic search, spaCy hybrid NER, FastAPI + Docker](aiops/natural-language-processing-ii) | Done |
 | AIOps | [Practical Applications of ML II: anomaly detection, Drain3 log mining, forecasting, MLflow registry, drift and gated promotion](aiops/practical-applications-of-machine-learning-ii) | Done |
+| AIOps | [Python Automation Deep Dive II: self-healing AIOps bot with asyncio, Prometheus, Docker SDK, pytest and systemd](aiops/python-automation-deep-dive-ii) | Done |
 | DevOps | Docker, Ansible, Kubernetes | Coming soon |
 | SysOps | RHEL, cloud security | Coming soon |
