@@ -1,0 +1,29 @@
+prometheus_url: http://127.0.0.1:9090
+
+http:
+  timeout_seconds: 2.0
+  retries: 3
+  backoff_base: 0.2
+
+services:
+  - name: orders-1
+    container: orders-1
+    health_url: http://127.0.0.1:8001/health
+  - name: orders-2
+    container: orders-2
+    health_url: http://127.0.0.1:8002/health
+  - name: orders-3
+    container: orders-3
+    health_url: http://127.0.0.1:8003/health
+
+anomaly:
+  window: 12
+  z_threshold: 3.0
+  min_latency_seconds: 0.5
+  error_rate_threshold: 0.2
+
+remediation:
+  dry_run: true
+  cooldown_seconds: 300
+  max_restarts_per_hour: 3
+  state_file: state/remediation.json

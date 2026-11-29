@@ -1,0 +1,54 @@
+name: fleet
+
+x-orders: &orders
+  image: nimbus/orders:1.0
+  pull_policy: never
+  init: true
+  restart: unless-stopped
+  labels:
+    aiops.managed: "true"
+
+services:
+  orders-1:
+    <<: *orders
+    container_name: orders-1
+    environment:
+      INSTANCE_NAME: orders-1
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  orders-2:
+    <<: *orders
+    container_name: orders-2
+    environment:
+      INSTANCE_NAME: orders-2
+    ports:
+      - "127.0.0.1:8002:8000"
+
+  orders-3:
+    <<: *orders
+    container_name: orders-3
+    environment:
+      INSTANCE_NAME: orders-3
+    ports:
+      - "127.0.0.1:8003:8000"
+
+  loadgen:
+    image: nimbus/orders:1.0
+    pull_policy: never
+    init: true
+    container_name: loadgen
+    restart: unless-stopped
+    command: ["python", "loadgen.py"]
+    environment:
+      TARGETS: "http://orders-1:8000,http://orders-2:8000,http://orders-3:8000"
+    depends_on: [orders-1, orders-2, orders-3]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
