@@ -1,0 +1,4 @@
+selenium==4.21.0
+pytest==8.2.2
+pytest-xdist==3.6.1
+requests==2.32.3

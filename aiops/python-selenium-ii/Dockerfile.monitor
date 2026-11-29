@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir $(grep '^selenium==' /tmp/requirements.txt)
+COPY framework/ framework/
+COPY scripts/synthetic_monitor.py scripts/monitor_service.py scripts/
+ENV PYTHONPATH=/app
+EXPOSE 9105
+CMD ["python", "scripts/monitor_service.py"]
