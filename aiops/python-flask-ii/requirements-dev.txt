@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest==8.2.2
+httpie==3.2.3
