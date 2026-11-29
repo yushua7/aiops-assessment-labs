@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+data/
+models/
+reports/*.png
+reports/*.html
+reports/*.csv
+notebooks/.ipynb_checkpoints/

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==72.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metricsad"
+version = "0.1.0"
+description = "Anomaly detection for server metrics"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.2.2",
+    "scikit-learn==1.5.1",
+    "joblib==1.4.2",
+]
+
+[project.scripts]
+metricsad-generate = "metricsad.data:main"
+metricsad-score = "metricsad.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

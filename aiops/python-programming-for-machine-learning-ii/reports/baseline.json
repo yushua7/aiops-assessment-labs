@@ -1,0 +1,22 @@
+{
+  "isolation_forest": {
+    "precision": 0.5968586387434555,
+    "recall": 0.7307692307692307,
+    "f1": 0.6570605187319885,
+    "roc_auc": 0.9671542346542347,
+    "average_precision": 0.6988482881004819,
+    "threshold": 0.5045655485511076,
+    "n_alerts": 191,
+    "n_positive": 156
+  },
+  "random_forest": {
+    "precision": 0.9930555555555556,
+    "recall": 0.9166666666666666,
+    "f1": 0.9533333333333334,
+    "roc_auc": 0.9997183372183372,
+    "average_precision": 0.9943034955498566,
+    "threshold": 0.5,
+    "n_alerts": 144,
+    "n_positive": 156
+  }
+}
