@@ -18,5 +18,6 @@ Professional-level hands-on labs completed in the AIOps Additional Assessment La
 | AIOps | [Practical Applications of ML II: anomaly detection, Drain3 log mining, forecasting, MLflow registry, drift and gated promotion](aiops/practical-applications-of-machine-learning-ii) | Done |
 | AIOps | [Python Automation Deep Dive II: self-healing AIOps bot with asyncio, Prometheus, Docker SDK, pytest and systemd](aiops/python-automation-deep-dive-ii) | Done |
 | AIOps | [Python Flask II: modular Inventory API with JWT, Alembic migrations, Gunicorn, Nginx and PostgreSQL](aiops/python-flask-ii) | Done |
+| AIOps | [Python Programming for ML II: anomaly-detection package with leakage-free features, tuning, CLI, tests, autoencoder and wheel release](aiops/python-programming-for-machine-learning-ii) | Done |
 | DevOps | Docker, Ansible, Kubernetes | Coming soon |
 | SysOps | RHEL, cloud security | Coming soon |
