@@ -1,0 +1,4 @@
+# Accepted residual risk: unfixed-upstream/base-image findings in python:3.12-slim.
+# Justification: records-api is reachable only on the internal app network, runs non-root, read-only rootfs, cap_drop ALL.
+# Review date: next base-image refresh.
+CVE-2026-124851

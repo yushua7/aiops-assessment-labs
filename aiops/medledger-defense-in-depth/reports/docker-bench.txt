@@ -1,0 +1,95 @@
+# --------------------------------------------------------------------------------------------
+# Docker Bench for Security v1.6.0
+#
+# Docker, Inc. (c) 2015-2026
+#
+# Checks for dozens of common best-practices around deploying Docker containers in production.
+# Based on the CIS Docker Benchmark 1.6.0.
+# --------------------------------------------------------------------------------------------
+
+Initializing 2026-11-30T05:03:19+00:00
+
+
+Section A - Check results
+
+[INFO] 5 - Container Runtime
+[PASS] 5.1 - Ensure that, if applicable, an AppArmor Profile is enabled (Automated)
+[WARN] 5.2 - Ensure that, if applicable, SELinux security options are set (Automated)
+[WARN]      * No SecurityOptions Found: opa
+[WARN]      * No SecurityOptions Found: keycloak
+[WARN]      * No SecurityOptions Found: stepca
+[PASS] 5.3 - Ensure that Linux kernel capabilities are restricted within containers (Automated)
+[PASS] 5.4 - Ensure that privileged containers are not used (Automated)
+[PASS] 5.5 - Ensure sensitive host system directories are not mounted on containers (Automated)
+[PASS] 5.6 - Ensure sshd is not run within containers (Automated)
+[PASS] 5.7 - Ensure privileged ports are not mapped within containers (Automated)
+[WARN] 5.8 - Ensure that only needed ports are open on the container (Manual)
+[WARN]      * Port in use: 8081 in keycloak
+[WARN]      * Port in use: 9000 in stepca
+[WARN] 5.9 - Ensure that the host's network namespace is not shared (Automated)
+[WARN]      * Container running with networking mode 'host': opa
+[WARN] 5.10 - Ensure that the memory usage for containers is limited (Automated)
+[WARN]       * Container running without memory restrictions: medledger-app-1
+[WARN]       * Container running without memory restrictions: medledger-db-1
+[WARN]       * Container running without memory restrictions: opa
+[WARN]       * Container running without memory restrictions: keycloak
+[WARN]       * Container running without memory restrictions: stepca
+[WARN] 5.11 - Ensure that CPU priority is set appropriately on containers (Automated)
+[WARN]       * Container running without CPU restrictions: medledger-app-1
+[WARN]       * Container running without CPU restrictions: medledger-db-1
+[WARN]       * Container running without CPU restrictions: opa
+[WARN]       * Container running without CPU restrictions: keycloak
+[WARN]       * Container running without CPU restrictions: stepca
+[WARN] 5.12 - Ensure that the container's root filesystem is mounted as read only (Automated)
+[WARN]       * Container running with root FS mounted R/W: opa
+[WARN]       * Container running with root FS mounted R/W: keycloak
+[WARN]       * Container running with root FS mounted R/W: stepca
+[PASS] 5.13 - Ensure that incoming container traffic is bound to a specific host interface (Automated)
+[WARN] 5.14 - Ensure that the 'on-failure' container restart policy is set to '5' (Automated)
+[WARN]       * MaximumRetryCount is not set to 5: medledger-app-1
+[WARN]       * MaximumRetryCount is not set to 5: medledger-db-1
+[WARN]       * MaximumRetryCount is not set to 5: opa
+[WARN]       * MaximumRetryCount is not set to 5: keycloak
+[WARN]       * MaximumRetryCount is not set to 5: stepca
+[PASS] 5.15 - Ensure that the host's process namespace is not shared (Automated)
+[PASS] 5.16 - Ensure that the host's IPC namespace is not shared (Automated)
+[PASS] 5.17 - Ensure that host devices are not directly exposed to containers (Manual)
+[INFO] 5.18 - Ensure that the default ulimit is overwritten at runtime if needed (Manual)
+[INFO]       * Container no default ulimit override: medledger-app-1
+[INFO]       * Container no default ulimit override: medledger-db-1
+[INFO]       * Container no default ulimit override: opa
+[INFO]       * Container no default ulimit override: keycloak
+[INFO]       * Container no default ulimit override: stepca
+[PASS] 5.19 - Ensure mount propagation mode is not set to shared (Automated)
+[PASS] 5.20 - Ensure that the host's UTS namespace is not shared (Automated)
+[PASS] 5.21 - Ensure the default seccomp profile is not Disabled (Automated)
+[NOTE] 5.22 - Ensure that docker exec commands are not used with the privileged option (Automated)
+[NOTE] 5.23 - Ensure that docker exec commands are not used with the user=root option (Manual)
+[PASS] 5.24 - Ensure that cgroup usage is confirmed (Automated)
+[WARN] 5.25 - Ensure that the container is restricted from acquiring additional privileges (Automated)
+[WARN]       * Privileges not restricted: opa
+[WARN]       * Privileges not restricted: keycloak
+[WARN]       * Privileges not restricted: stepca
+[WARN] 5.26 - Ensure that container health is checked at runtime (Automated)
+[WARN]       * Health check not set: medledger-app-1
+[WARN]       * Health check not set: opa
+[WARN]       * Health check not set: keycloak
+[INFO] 5.27 - Ensure that Docker commands always make use of the latest version of their image (Manual)
+[WARN] 5.28 - Ensure that the PIDs cgroup limit is used (Automated)
+[WARN]       * PIDs limit not set: medledger-app-1
+[WARN]       * PIDs limit not set: medledger-db-1
+[WARN]       * PIDs limit not set: opa
+[WARN]       * PIDs limit not set: keycloak
+[WARN]       * PIDs limit not set: stepca
+[INFO] 5.29 - Ensure that Docker's default bridge 'docker0' is not used (Manual)
+[INFO]       * Container in docker0 network: stepca
+[INFO]       * Container in docker0 network: keycloak
+[PASS] 5.30 - Ensure that the host's user namespaces are not shared (Automated)
+[PASS] 5.31 - Ensure that the Docker socket is not mounted inside any containers (Automated)
+
+
+Section C - Score
+
+[INFO] Checks: 31
+[INFO] Score: 5
+

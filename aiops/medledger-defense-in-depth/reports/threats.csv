@@ -1,0 +1,211 @@
+threat_id,severity,target,description
+INP03,High,Reverse Proxy nginx,Server Side Include (SSI) Injection
+INP05,Very High,Reverse Proxy nginx,Command Line Execution through SQL Injection
+AA01,Medium,Reverse Proxy nginx,Authentication Abuse/ByPass
+DS01,Medium,Reverse Proxy nginx,Excavation
+DE02,Medium,Reverse Proxy nginx,Double Encoding
+AC01,Medium,Reverse Proxy nginx,Privilege Abuse
+DO01,Medium,Reverse Proxy nginx,Flooding
+HA01,Very High,Reverse Proxy nginx,Path Traversal
+DO02,Medium,Reverse Proxy nginx,Excessive Allocation
+INP08,High,Reverse Proxy nginx,Format String Injection
+INP09,High,Reverse Proxy nginx,LDAP Injection
+INP10,Medium,Reverse Proxy nginx,Parameter Injection
+INP11,High,Reverse Proxy nginx,Relative Path Traversal
+INP14,Medium,Reverse Proxy nginx,Input Data Manipulation
+CR03,High,Reverse Proxy nginx,Dictionary-based Password Attack
+AC06,Very High,Reverse Proxy nginx,Using Malicious Files
+HA03,Low,Reverse Proxy nginx,Web Application Fingerprinting
+SC02,Very High,Reverse Proxy nginx,XSS Targeting Non-Script Elements
+AC07,Medium,Reverse Proxy nginx,Exploiting Incorrectly Configured Access Control Security Levels
+SC03,High,Reverse Proxy nginx,Embedding Scripts within Scripts
+INP16,High,Reverse Proxy nginx,PHP Remote File Inclusion
+AA02,Medium,Reverse Proxy nginx,Principal Spoof
+DS04,Medium,Reverse Proxy nginx,XSS Targeting Error Pages
+SC04,High,Reverse Proxy nginx,XSS Using Alternate Syntax
+CR05,Low,Reverse Proxy nginx,Encryption Brute Forcing
+AC08,Medium,Reverse Proxy nginx,Manipulate Registry Information
+SC05,High,Reverse Proxy nginx,Removing Important Client Functionality
+INP17,Medium,Reverse Proxy nginx,XSS Using MIME Type Mismatch
+AA03,High,Reverse Proxy nginx,Exploitation of Trusted Credentials
+AC09,Medium,Reverse Proxy nginx,Functionality Misuse
+INP18,Low,Reverse Proxy nginx,Fuzzing and observing application log data/errors for application mapping
+AA04,High,Reverse Proxy nginx,Exploiting Trust in Client
+INP19,Medium,Reverse Proxy nginx,XML External Entities Blowup
+AC11,Medium,Reverse Proxy nginx,Session Credential Falsification through Manipulation
+INP21,Medium,Reverse Proxy nginx,DTD Injection
+INP22,High,Reverse Proxy nginx,XML Attribute Blowup
+INP28,High,Reverse Proxy nginx,XSS Targeting URI Placeholders
+INP29,Medium,Reverse Proxy nginx,XSS Using Doubled Characters
+INP34,High,Reverse Proxy nginx,SOAP Array Overflow
+INP36,Medium,Reverse Proxy nginx,HTTP Response Smuggling
+INP37,High,Reverse Proxy nginx,HTTP Request Smuggling
+AC16,High,Reverse Proxy nginx,Session Credential Falsification through Prediction
+AC17,Very High,Reverse Proxy nginx,Session Hijacking - ServerSide
+INP03,High,Records API,Server Side Include (SSI) Injection
+INP05,Very High,Records API,Command Line Execution through SQL Injection
+AA01,Medium,Records API,Authentication Abuse/ByPass
+DS01,Medium,Records API,Excavation
+DE02,Medium,Records API,Double Encoding
+AC01,Medium,Records API,Privilege Abuse
+DO01,Medium,Records API,Flooding
+HA01,Very High,Records API,Path Traversal
+DO02,Medium,Records API,Excessive Allocation
+INP08,High,Records API,Format String Injection
+INP09,High,Records API,LDAP Injection
+INP10,Medium,Records API,Parameter Injection
+INP11,High,Records API,Relative Path Traversal
+INP14,Medium,Records API,Input Data Manipulation
+CR03,High,Records API,Dictionary-based Password Attack
+DS03,Very Low,Records API,Footprinting
+AC06,Very High,Records API,Using Malicious Files
+HA03,Low,Records API,Web Application Fingerprinting
+SC02,Very High,Records API,XSS Targeting Non-Script Elements
+SC03,High,Records API,Embedding Scripts within Scripts
+INP16,High,Records API,PHP Remote File Inclusion
+AA02,Medium,Records API,Principal Spoof
+DS04,Medium,Records API,XSS Targeting Error Pages
+SC04,High,Records API,XSS Using Alternate Syntax
+CR05,Low,Records API,Encryption Brute Forcing
+SC05,High,Records API,Removing Important Client Functionality
+INP17,Medium,Records API,XSS Using MIME Type Mismatch
+AA03,High,Records API,Exploitation of Trusted Credentials
+AC09,Medium,Records API,Functionality Misuse
+INP18,Low,Records API,Fuzzing and observing application log data/errors for application mapping
+AA04,High,Records API,Exploiting Trust in Client
+INP19,Medium,Records API,XML External Entities Blowup
+AC11,Medium,Records API,Session Credential Falsification through Manipulation
+INP21,Medium,Records API,DTD Injection
+INP22,High,Records API,XML Attribute Blowup
+INP28,High,Records API,XSS Targeting URI Placeholders
+INP29,Medium,Records API,XSS Using Doubled Characters
+INP34,High,Records API,SOAP Array Overflow
+INP36,Medium,Records API,HTTP Response Smuggling
+INP37,High,Records API,HTTP Request Smuggling
+AC16,High,Records API,Session Credential Falsification through Prediction
+AC17,Very High,Records API,Session Hijacking - ServerSide
+AC01,Medium,PostgreSQL,Privilege Abuse
+DO02,Medium,PostgreSQL,Excessive Allocation
+CR05,Low,PostgreSQL,Encryption Brute Forcing
+DE04,High,PostgreSQL,Audit Log Manipulation
+DE01,Medium,HTTPS records request,Interception
+AC05,Medium,HTTPS records request,Content Spoofing
+DE03,Medium,HTTPS records request,Sniffing Attacks
+CR06,High,HTTPS records request,Communication Channel Manipulation
+DS06,Very High,HTTPS records request,Data Leak
+DE01,Medium,Proxied API request,Interception
+AC05,Medium,Proxied API request,Content Spoofing
+DE03,Medium,Proxied API request,Sniffing Attacks
+CR06,High,Proxied API request,Communication Channel Manipulation
+CR08,Medium,Proxied API request,Client-Server Protocol Manipulation
+DS06,Very High,Proxied API request,Data Leak
+DR01,High,Proxied API request,Unprotected Sensitive Data
+DE01,Medium,SQL query,Interception
+AC05,Medium,SQL query,Content Spoofing
+DE03,Medium,SQL query,Sniffing Attacks
+CR06,High,SQL query,Communication Channel Manipulation
+CR08,Medium,SQL query,Client-Server Protocol Manipulation
+DS06,Very High,SQL query,Data Leak
+DR01,High,SQL query,Unprotected Sensitive Data
+DE01,Medium,mTLS admin request,Interception
+AC05,Medium,mTLS admin request,Content Spoofing
+DE03,Medium,mTLS admin request,Sniffing Attacks
+CR06,High,mTLS admin request,Communication Channel Manipulation
+INP03,High,Keycloak IdP,Server Side Include (SSI) Injection
+INP05,Very High,Keycloak IdP,Command Line Execution through SQL Injection
+AA01,Medium,Keycloak IdP,Authentication Abuse/ByPass
+DS01,Medium,Keycloak IdP,Excavation
+DE02,Medium,Keycloak IdP,Double Encoding
+AC01,Medium,Keycloak IdP,Privilege Abuse
+DO01,Medium,Keycloak IdP,Flooding
+HA01,Very High,Keycloak IdP,Path Traversal
+DO02,Medium,Keycloak IdP,Excessive Allocation
+INP08,High,Keycloak IdP,Format String Injection
+INP09,High,Keycloak IdP,LDAP Injection
+INP10,Medium,Keycloak IdP,Parameter Injection
+INP11,High,Keycloak IdP,Relative Path Traversal
+INP14,Medium,Keycloak IdP,Input Data Manipulation
+CR03,High,Keycloak IdP,Dictionary-based Password Attack
+DS03,Very Low,Keycloak IdP,Footprinting
+AC06,Very High,Keycloak IdP,Using Malicious Files
+HA03,Low,Keycloak IdP,Web Application Fingerprinting
+SC02,Very High,Keycloak IdP,XSS Targeting Non-Script Elements
+AC07,Medium,Keycloak IdP,Exploiting Incorrectly Configured Access Control Security Levels
+SC03,High,Keycloak IdP,Embedding Scripts within Scripts
+INP16,High,Keycloak IdP,PHP Remote File Inclusion
+AA02,Medium,Keycloak IdP,Principal Spoof
+DS04,Medium,Keycloak IdP,XSS Targeting Error Pages
+SC04,High,Keycloak IdP,XSS Using Alternate Syntax
+CR05,Low,Keycloak IdP,Encryption Brute Forcing
+AC08,Medium,Keycloak IdP,Manipulate Registry Information
+SC05,High,Keycloak IdP,Removing Important Client Functionality
+INP17,Medium,Keycloak IdP,XSS Using MIME Type Mismatch
+AA03,High,Keycloak IdP,Exploitation of Trusted Credentials
+AC09,Medium,Keycloak IdP,Functionality Misuse
+INP18,Low,Keycloak IdP,Fuzzing and observing application log data/errors for application mapping
+AA04,High,Keycloak IdP,Exploiting Trust in Client
+INP19,Medium,Keycloak IdP,XML External Entities Blowup
+AC11,Medium,Keycloak IdP,Session Credential Falsification through Manipulation
+INP21,Medium,Keycloak IdP,DTD Injection
+INP22,High,Keycloak IdP,XML Attribute Blowup
+INP28,High,Keycloak IdP,XSS Targeting URI Placeholders
+INP29,Medium,Keycloak IdP,XSS Using Doubled Characters
+INP34,High,Keycloak IdP,SOAP Array Overflow
+INP36,Medium,Keycloak IdP,HTTP Response Smuggling
+INP37,High,Keycloak IdP,HTTP Request Smuggling
+AC16,High,Keycloak IdP,Session Credential Falsification through Prediction
+AC17,Very High,Keycloak IdP,Session Hijacking - ServerSide
+INP03,High,OPA PDP,Server Side Include (SSI) Injection
+INP05,Very High,OPA PDP,Command Line Execution through SQL Injection
+AA01,Medium,OPA PDP,Authentication Abuse/ByPass
+DS01,Medium,OPA PDP,Excavation
+DE02,Medium,OPA PDP,Double Encoding
+AC01,Medium,OPA PDP,Privilege Abuse
+DO01,Medium,OPA PDP,Flooding
+HA01,Very High,OPA PDP,Path Traversal
+DO02,Medium,OPA PDP,Excessive Allocation
+INP08,High,OPA PDP,Format String Injection
+INP09,High,OPA PDP,LDAP Injection
+INP10,Medium,OPA PDP,Parameter Injection
+INP11,High,OPA PDP,Relative Path Traversal
+INP14,Medium,OPA PDP,Input Data Manipulation
+CR03,High,OPA PDP,Dictionary-based Password Attack
+DS03,Very Low,OPA PDP,Footprinting
+AC06,Very High,OPA PDP,Using Malicious Files
+HA03,Low,OPA PDP,Web Application Fingerprinting
+SC02,Very High,OPA PDP,XSS Targeting Non-Script Elements
+AC07,Medium,OPA PDP,Exploiting Incorrectly Configured Access Control Security Levels
+SC03,High,OPA PDP,Embedding Scripts within Scripts
+INP16,High,OPA PDP,PHP Remote File Inclusion
+AA02,Medium,OPA PDP,Principal Spoof
+DS04,Medium,OPA PDP,XSS Targeting Error Pages
+SC04,High,OPA PDP,XSS Using Alternate Syntax
+CR05,Low,OPA PDP,Encryption Brute Forcing
+AC08,Medium,OPA PDP,Manipulate Registry Information
+SC05,High,OPA PDP,Removing Important Client Functionality
+INP17,Medium,OPA PDP,XSS Using MIME Type Mismatch
+AA03,High,OPA PDP,Exploitation of Trusted Credentials
+AC09,Medium,OPA PDP,Functionality Misuse
+INP18,Low,OPA PDP,Fuzzing and observing application log data/errors for application mapping
+AA04,High,OPA PDP,Exploiting Trust in Client
+INP19,Medium,OPA PDP,XML External Entities Blowup
+AC11,Medium,OPA PDP,Session Credential Falsification through Manipulation
+INP21,Medium,OPA PDP,DTD Injection
+INP22,High,OPA PDP,XML Attribute Blowup
+INP28,High,OPA PDP,XSS Targeting URI Placeholders
+INP29,Medium,OPA PDP,XSS Using Doubled Characters
+INP34,High,OPA PDP,SOAP Array Overflow
+INP36,Medium,OPA PDP,HTTP Response Smuggling
+INP37,High,OPA PDP,HTTP Request Smuggling
+AC16,High,OPA PDP,Session Credential Falsification through Prediction
+AC17,Very High,OPA PDP,Session Hijacking - ServerSide
+DE01,Medium,Token request,Interception
+AC05,Medium,Token request,Content Spoofing
+DE03,Medium,Token request,Sniffing Attacks
+CR06,High,Token request,Communication Channel Manipulation
+DS06,Very High,Token request,Data Leak
+DE01,Medium,Authz decision,Interception
+AC05,Medium,Authz decision,Content Spoofing
+DE03,Medium,Authz decision,Sniffing Attacks
+CR06,High,Authz decision,Communication Channel Manipulation
+CR08,Medium,Authz decision,Client-Server Protocol Manipulation

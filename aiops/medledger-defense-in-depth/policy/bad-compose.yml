@@ -1,0 +1,11 @@
+services:
+  debug:
+    image: busybox
+    privileged: true
+    ports:
+      - "5432:5432"
+    environment:
+      DB_PASSWORD: hunter2
+    networks:
+      - dmz
+      - data
