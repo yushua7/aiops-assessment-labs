@@ -21,5 +21,6 @@ Professional-level hands-on labs completed in the AIOps Additional Assessment La
 | AIOps | [Python Programming for ML II: anomaly-detection package with leakage-free features, tuning, CLI, tests, autoencoder and wheel release](aiops/python-programming-for-machine-learning-ii) | Done |
 | AIOps | [Python Selenium II: Grid-based UI regression suite and synthetic monitor with SLOs, fault injection and anomaly detection](aiops/python-selenium-ii) | Done |
 | AIOps | [Vagrant II: multi-machine Docker-provider environment with Ansible, triggers, fault diagnosis and an AIOps detection loop](aiops/vagrant-ii) | Done |
+| AIOps | [Ansible II: roles, Vault, dynamic inventory, Molecule and event-driven remediation on containerized hosts](aiops/ansible-ii) | Done |
 | DevOps | Docker, Ansible, Kubernetes | Coming soon |
 | SysOps | RHEL, cloud security | Coming soon |
