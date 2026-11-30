@@ -1,0 +1,93 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+require "yaml"
+ENV["VAGRANT_DEFAULT_PROVIDER"] ||= "docker"
+
+lab_root = File.dirname(File.expand_path(__FILE__))
+settings = YAML.load_file(File.join(lab_root, "nodes.yml"))
+defaults = settings.fetch("defaults")
+nodes    = settings.fetch("nodes")
+prefix   = defaults.fetch("network_prefix")
+key_path = File.expand_path(File.join(lab_root, "..", "keys", "vagrant_lab_key"))
+lab_env  = ENV.fetch("LAB_ENV", "dev")
+
+node_ip      = ->(n) { "#{prefix}.#{n.fetch('ip_suffix')}" }
+all_ips      = nodes.map { |m| node_ip.call(m) }
+web_nodes    = nodes.select { |m| m["role"] == "web" }
+lb_nodes     = nodes.select { |m| m["role"] == "lb" }
+web_backends = web_nodes.map { |m| { "name" => m["name"], "ip" => node_ip.call(m) } }
+
+Vagrant.configure("2") do |config|
+  config.ssh.username         = "vagrant"
+  config.ssh.private_key_path = key_path
+  config.ssh.insert_key       = false
+
+  # Config-level trigger: applies to every machine.
+  config.trigger.before :up do |t|
+    t.info = "AIOps lab: starting machine (LAB_ENV=#{lab_env})"
+  end
+
+  nodes.each do |n|
+    config.vm.define n.fetch("name") do |node|
+      node.vm.hostname = n["name"]
+      node.vm.network "private_network", ip: node_ip.call(n), netmask: 24
+      node.vm.network "forwarded_port", id: "ssh", guest: 22, host: n.fetch("ssh_port"),
+                      host_ip: "127.0.0.1", auto_correct: true
+      (n["forwarded_ports"] || []).each do |fp|
+        node.vm.network "forwarded_port", guest: fp["guest"], host: fp["host"], host_ip: "127.0.0.1"
+      end
+      node.vm.provider "docker" do |d|
+        d.image           = defaults.fetch("image")
+        d.name            = n["name"]
+        d.has_ssh         = true
+        d.remains_running = true
+        d.create_args     = ["--memory", n.fetch("memory", defaults.fetch("memory"))]
+      end
+
+      node.vm.provision "bootstrap", type: "shell",
+        path: "scripts/bootstrap.sh", args: [n["role"]], env: { "LAB_ENV" => lab_env }
+
+      node.vm.provision "ansible", type: "ansible" do |a|
+        a.playbook           = "ansible/site.yml"
+        a.compatibility_mode = "2.0"
+        a.groups = {
+          "web"      => web_nodes.map { |m| m["name"] },
+          "lb"       => lb_nodes.map { |m| m["name"] },
+          "all:vars" => { "ansible_python_interpreter" => "/usr/bin/python3" }
+        }
+        a.extra_vars = { "web_backends" => web_backends, "lab_env" => lab_env }
+      end
+
+      node.vm.provision "ensure-services", type: "shell", run: "always",
+        inline: 'if command -v nginx >/dev/null 2>&1; then pgrep -x nginx >/dev/null || nginx; echo "[ensure-services] nginx running on $(hostname)"; fi'
+
+      node.vm.provision "facts", type: "shell", run: "always",
+        inline: 'echo "[facts] $(hostname) $(grep -h -E "^(NODE_ROLE|LAB_ENV)=" /etc/aiops/node.env 2>/dev/null | tr "\n" " ")uptime=$(cut -d. -f1 /proc/uptime)s"'
+
+      node.vm.provision "diag", type: "shell", run: "never",
+        path: "scripts/diag.sh", args: all_ips
+
+      # --- Machine-scoped triggers ---
+      if n["role"] == "lb"
+        node.trigger.after [:up, :provision] do |t|
+          t.name     = "lb-smoke-test"
+          t.info     = "Running host-side smoke test against http://127.0.0.1:8080/"
+          t.run      = { path: File.join(lab_root, "scripts", "smoke.sh") }
+          t.on_error = :continue
+        end
+      end
+
+      if n["role"] == "web"
+        node.trigger.before :destroy do |t|
+          t.name       = "archive-logs"
+          t.info       = "Archiving nginx access log from #{n['name']} to ./archive/"
+          t.run_remote = {
+            inline: "mkdir -p /vagrant/archive && sudo cat /var/log/nginx/access.json > /vagrant/archive/#{n['name']}-access-$(date +%Y%m%d%H%M%S).jsonl",
+            privileged: false
+          }
+          t.on_error   = :continue
+        end
+      end
+    end
+  end
+end

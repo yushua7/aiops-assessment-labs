@@ -1,0 +1,22 @@
+# Single source of truth for the lab topology.
+defaults:
+  image: aiops/vagrant-base:22.04
+  network_prefix: "172.30.50"
+  memory: 256m
+nodes:
+  - name: web1
+    role: web
+    ip_suffix: 11
+    ssh_port: 2211
+  - name: web2
+    role: web
+    ip_suffix: 12
+    ssh_port: 2212
+  - name: lb
+    role: lb
+    ip_suffix: 10
+    ssh_port: 2210
+    memory: 192m
+    forwarded_ports:
+      - guest: 80
+        host: 8080

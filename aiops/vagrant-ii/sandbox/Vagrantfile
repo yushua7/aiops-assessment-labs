@@ -1,0 +1,20 @@
+# -*- mode: ruby -*-
+# Sandbox: one machine, Docker provider, custom key.
+ENV["VAGRANT_DEFAULT_PROVIDER"] ||= "docker"
+lab_root = File.dirname(File.expand_path(__FILE__))
+
+Vagrant.configure("2") do |config|
+  config.ssh.username         = "vagrant"
+  config.ssh.private_key_path = File.expand_path(File.join(lab_root, "..", "keys", "vagrant_lab_key"))
+  config.ssh.insert_key       = false   # keep our key; do not replace it on first boot
+
+  config.vm.define "sandbox" do |sb|
+    sb.vm.hostname = "sandbox"
+    sb.vm.provider "docker" do |d|
+      d.image           = "aiops/vagrant-base:22.04"
+      d.name            = "sandbox"
+      d.has_ssh         = true   # Vagrant waits for SSH and enables ssh/provisioners
+      d.remains_running = true   # fail 'up' if the container exits
+    end
+  end
+end

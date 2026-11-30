@@ -1,0 +1,4 @@
+---
+app_version: "1.0.0"
+# Percentage of requests to "/" that a web node answers with HTTP 503 (fault injection).
+fault_rate: 0

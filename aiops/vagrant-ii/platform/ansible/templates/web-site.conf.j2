@@ -1,0 +1,33 @@
+# Managed by Ansible on {{ inventory_hostname }} - do not edit by hand
+log_format aiops_json escape=json '{"time":"$time_iso8601","host":"$hostname","remote":"$remote_addr","method":"$request_method","uri":"$request_uri","status":$status,"rt":$request_time,"rid":"$request_id"}';
+
+{% if fault_rate | int > 0 %}
+# FAULT INJECTION ACTIVE: {{ fault_rate }}% of requests to / return 503
+split_clients "${request_id}" $aiops_fault {
+    {{ fault_rate }}%    1;
+    *                    0;
+}
+{% endif %}
+
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/html;
+    index index.html;
+    access_log /var/log/nginx/access.json aiops_json;
+
+    location = /health {
+        access_log off;
+        default_type application/json;
+        return 200 '{"status":"ok","node":"{{ inventory_hostname }}","version":"{{ app_version }}"}';
+    }
+
+    location / {
+{% if fault_rate | int > 0 %}
+        if ($aiops_fault) {
+            return 503;
+        }
+{% endif %}
+        try_files $uri $uri/ =404;
+    }
+}

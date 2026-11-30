@@ -1,0 +1,70 @@
+---
+- name: Configure web tier
+  hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Deploy web site configuration
+      ansible.builtin.template:
+        src: templates/web-site.conf.j2
+        dest: /etc/nginx/sites-available/default
+        mode: "0644"
+      notify: Validate and reload nginx
+
+    - name: Deploy application page
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Check whether nginx is running
+      ansible.builtin.command: pgrep -x nginx
+      register: nginx_running
+      changed_when: false
+      failed_when: false
+
+    - name: Start nginx if it is not running
+      ansible.builtin.command: nginx
+      when: nginx_running.rc != 0
+
+  handlers:
+    - name: Validate and reload nginx
+      ansible.builtin.shell: nginx -t && nginx -s reload
+
+- name: Configure load balancer
+  hosts: lb
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Deploy load balancer configuration
+      ansible.builtin.template:
+        src: templates/lb-site.conf.j2
+        dest: /etc/nginx/sites-available/default
+        mode: "0644"
+      notify: Validate and reload nginx
+
+    - name: Check whether nginx is running
+      ansible.builtin.command: pgrep -x nginx
+      register: nginx_running
+      changed_when: false
+      failed_when: false
+
+    - name: Start nginx if it is not running
+      ansible.builtin.command: nginx
+      when: nginx_running.rc != 0
+
+  handlers:
+    - name: Validate and reload nginx
+      ansible.builtin.shell: nginx -t && nginx -s reload
