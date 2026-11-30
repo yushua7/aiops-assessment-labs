@@ -1,0 +1,45 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Query health endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/health
+        return_content: true
+      register: health
+
+    - name: Assert health payload
+      ansible.builtin.assert:
+        that:
+          - health.json.status == "ok"
+          - health.json.version == "9.9.9-test"
+
+    - name: API rejects missing token
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/api/info
+        status_code: 401
+
+    - name: API accepts valid token
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/api/info
+        headers:
+          X-Api-Token: change-me-in-vault
+        return_content: true
+      register: info
+
+    - name: Assert API payload
+      ansible.builtin.assert:
+        that:
+          - info.json.host == "instance"
+
+    - name: Stat site configuration
+      ansible.builtin.stat:
+        path: /etc/nginx/sites-available/webapp.conf
+      register: conf
+
+    - name: Assert restrictive permissions on secret-bearing config
+      ansible.builtin.assert:
+        that:
+          - conf.stat.mode == "0640"

@@ -1,0 +1,16 @@
+---
+galaxy_info:
+  namespace: aiops
+  role_name: webapp
+  author: AIOps Platform Team
+  description: Deploys the nginx-based AIOps demo web application with a token-protected API.
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+  galaxy_tags:
+    - nginx
+    - aiops
+dependencies: []

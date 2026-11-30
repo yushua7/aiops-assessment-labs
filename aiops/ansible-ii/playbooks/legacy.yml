@@ -1,0 +1,30 @@
+---
+- name: Maintenance window preparation for web nodes
+  hosts: role_web
+  become: true
+  tasks:
+    - name: Write maintenance marker
+      ansible.builtin.copy:
+        content: "maintenance window\n"
+        dest: /tmp/maint.txt
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Set SSH pre-login banner
+      ansible.builtin.copy:
+        content: "AIOps managed\n"
+        dest: /etc/issue.net
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Ensure curl is installed
+      ansible.builtin.apt:
+        name: curl
+        state: present
+
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

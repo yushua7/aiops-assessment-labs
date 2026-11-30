@@ -1,0 +1,48 @@
+---
+- name: Refuse to deploy with the placeholder API token
+  ansible.builtin.assert:
+    that:
+      - webapp_allow_placeholder_token or webapp_api_token != 'change-me-in-vault'
+      - webapp_api_token | length >= 16
+    fail_msg: "webapp_api_token is missing or too short. Provide it via Ansible Vault."
+    quiet: true
+  no_log: true
+
+- name: Install web packages
+  ansible.builtin.apt:
+    name: "{{ webapp_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Deploy nginx site configuration
+  ansible.builtin.template:
+    src: webapp.conf.j2
+    dest: "{{ webapp_conf_path }}"
+    owner: root
+    group: root
+    mode: "0640"
+  no_log: true
+  notify: Reload nginx
+
+- name: Enable webapp site
+  ansible.builtin.file:
+    src: "{{ webapp_conf_path }}"
+    dest: /etc/nginx/sites-enabled/webapp.conf
+    state: link
+  notify: Reload nginx
+
+- name: Disable default nginx site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Validate nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Ensure nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started

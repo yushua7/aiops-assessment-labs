@@ -1,0 +1,18 @@
+---
+- name: Baseline for all managed hosts
+  hosts: all
+  become: true
+  tasks:
+    - name: Deploy message of the day
+      ansible.builtin.copy:
+        content: "Managed by Ansible - AIOps platform team. Manual changes will be overwritten.\n"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: "0644"
+
+- name: Deploy the web application
+  hosts: role_web
+  become: true
+  roles:
+    - role: webapp

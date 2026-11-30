@@ -1,0 +1,18 @@
+# {{ ansible_managed }}
+server {
+    listen {{ webapp_port }} default_server;
+    server_name _;
+
+    location = /health {
+        default_type application/json;
+        return 200 '{"status":"ok","host":"{{ inventory_hostname }}","version":"{{ webapp_version }}"}';
+    }
+
+    location = /api/info {
+        default_type application/json;
+        if ($http_x_api_token != "{{ webapp_api_token }}") {
+            return 401 '{"error":"unauthorized"}';
+        }
+        return 200 '{"host":"{{ inventory_hostname }}","version":"{{ webapp_version }}","env":"{{ webapp_env | default("lab") }}"}';
+    }
+}

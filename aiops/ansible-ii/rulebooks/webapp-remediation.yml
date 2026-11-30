@@ -1,0 +1,21 @@
+---
+- name: Webapp self-healing from Alertmanager
+  hosts: all
+  sources:
+    - ansible.eda.alertmanager:
+        host: 0.0.0.0
+        port: 5000
+        data_alerts_path: alerts
+        data_host_path: labels.instance
+  rules:
+    - name: Restart webapp when WebappDown fires
+      condition: event.alert.labels.alertname == "WebappDown"
+      action:
+        run_playbook:
+          name: playbooks/remediate.yml
+
+    - name: Log resolved alerts
+      condition: event.alert.status == "resolved"
+      action:
+        debug:
+          msg: "RESOLVED {{ event.alert.labels.alertname }} on {{ event.alert.labels.instance }}"

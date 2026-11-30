@@ -1,0 +1,38 @@
+---
+- name: Remediate webapp outage
+  hosts: "{{ ansible_eda.event.alert.labels.instance | default('role_web') }}"
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Show triggering alert
+      ansible.builtin.debug:
+        msg: >-
+          Remediating {{ inventory_hostname }} for alert
+          {{ ansible_eda.event.alert.labels.alertname | default('manual-run') }}
+
+    - name: Validate nginx configuration before restart
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Ensure nginx is started
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+    - name: Wait until health endpoint answers
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/health
+        status_code: 200
+      register: health
+      retries: 5
+      delay: 2
+      until: health.status == 200
+
+    - name: Record remediation in local audit file
+      ansible.builtin.lineinfile:
+        path: /var/log/aiops-remediation.log
+        line: "{{ now(utc=true).isoformat() }} nginx remediated by EDA"
+        create: true
+        owner: root
+        group: root
+        mode: "0644"

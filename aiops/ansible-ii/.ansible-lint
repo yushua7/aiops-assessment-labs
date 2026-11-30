@@ -1,0 +1,7 @@
+---
+profile: production
+exclude_paths:
+  - .cache/
+  - inventory/group_vars/role_web/vault.yml
+  - rulebooks/
+  - eda/

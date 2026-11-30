@@ -1,0 +1,42 @@
+name: aiops-fleet
+
+x-node: &node
+  build: .
+  image: aiops/managed-node:22.04
+  restart: unless-stopped
+
+services:
+  web1:
+    <<: *node
+    container_name: web1
+    hostname: web1
+    ports:
+      - "127.0.0.1:2221:22"
+      - "127.0.0.1:8081:8080"
+    labels:
+      com.aiops.lab: "ansible2"
+      com.aiops.role: "web"
+      com.aiops.env: "prod"
+
+  web2:
+    <<: *node
+    container_name: web2
+    hostname: web2
+    ports:
+      - "127.0.0.1:2222:22"
+      - "127.0.0.1:8082:8080"
+    labels:
+      com.aiops.lab: "ansible2"
+      com.aiops.role: "web"
+      com.aiops.env: "prod"
+
+  db1:
+    <<: *node
+    container_name: db1
+    hostname: db1
+    ports:
+      - "127.0.0.1:2223:22"
+    labels:
+      com.aiops.lab: "ansible2"
+      com.aiops.role: "db"
+      com.aiops.env: "prod"

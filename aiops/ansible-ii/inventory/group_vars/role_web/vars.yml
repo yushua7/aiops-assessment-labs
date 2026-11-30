@@ -1,0 +1,4 @@
+---
+webapp_version: "1.4.2"
+webapp_env: "prod"
+webapp_api_token: "{{ vault_webapp_api_token }}"

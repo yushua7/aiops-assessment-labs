@@ -1,0 +1,10 @@
+---
+webapp_packages:
+  - nginx
+webapp_port: 8080
+webapp_version: "1.0.0"
+webapp_conf_path: /etc/nginx/sites-available/webapp.conf
+# Placeholder only. Real value must come from Vault (see group_vars).
+webapp_api_token: "change-me-in-vault"
+# Molecule sets this to true; production runs must supply a real token.
+webapp_allow_placeholder_token: false
